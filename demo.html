@@ -8,132 +8,53 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Noto Sans JP', sans-serif; background: #F1EFE8; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px 12px; }
-
-h1 { font-size: 14px; font-weight: 500; color: #5F5E5A; margin-bottom: 14px; text-align: center; }
-
-.demo-wrap {
-  width: 100%; max-width: 480px;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 2px 16px rgba(0,0,0,0.10);
-}
-
-.sidebar {
-  background: #F8F7F4;
-  border-bottom: 0.5px solid #D3D1C7;
-  padding: 12px 0 4px;
-}
-
+h1 { font-size: 13px; font-weight: 500; color: #5F5E5A; margin-bottom: 14px; text-align: center; line-height: 1.6; }
+.demo-wrap { width: 100%; max-width: 480px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 2px 16px rgba(0,0,0,0.10); }
+.sidebar { background: #F8F7F4; border-bottom: 0.5px solid #D3D1C7; padding: 12px 0 4px; }
 .sidebar-header { padding: 0 16px 10px; border-bottom: 0.5px solid #D3D1C7; }
 .salon-name { font-size: 13px; font-weight: 700; color: #2C2C2A; }
 .salon-sub { font-size: 11px; color: #888780; margin-top: 2px; }
-
-.scenario-label {
-  font-size: 10px; font-weight: 500; color: #888780;
-  padding: 10px 16px 4px; letter-spacing: 0.06em; text-transform: uppercase;
-}
-
+.scenario-label { font-size: 10px; font-weight: 500; color: #888780; padding: 10px 16px 4px; letter-spacing: 0.06em; }
 .scenarios { display: flex; gap: 8px; padding: 6px 12px 12px; overflow-x: auto; }
 .scenarios::-webkit-scrollbar { height: 0; }
-
-.scenario-btn {
-  flex-shrink: 0;
-  display: flex; flex-direction: column; align-items: center; gap: 4px;
-  padding: 8px 12px;
-  background: #fff;
-  border: 1.5px solid #D3D1C7;
-  border-radius: 12px;
-  cursor: pointer;
-  font-family: inherit;
-  min-width: 76px;
-  transition: border-color 0.15s, background 0.15s;
-}
+.scenario-btn { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 12px; background: #fff; border: 1.5px solid #D3D1C7; border-radius: 12px; cursor: pointer; font-family: inherit; min-width: 76px; transition: border-color 0.15s, background 0.15s; }
 .scenario-btn.active { border-color: #06C755; background: #E8FAF0; }
 .scenario-icon { font-size: 20px; }
 .scenario-title { font-size: 11px; font-weight: 500; color: #2C2C2A; text-align: center; }
-
 .chat-area { display: flex; flex-direction: column; }
-
-.chat-header {
-  padding: 12px 16px;
-  border-bottom: 0.5px solid #D3D1C7;
-  display: flex; align-items: center; gap: 10px;
-  background: #fff;
-}
-.chat-avatar {
-  width: 34px; height: 34px; border-radius: 50%;
-  background: #E1F5EE; display: flex; align-items: center; justify-content: center;
-  font-size: 13px; font-weight: 500; color: #0F6E56; flex-shrink: 0;
-}
+.chat-header { padding: 12px 16px; border-bottom: 0.5px solid #D3D1C7; display: flex; align-items: center; gap: 10px; background: #fff; }
+.chat-avatar { width: 34px; height: 34px; border-radius: 50%; background: #E1F5EE; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; color: #0F6E56; flex-shrink: 0; }
 .chat-user-name { font-size: 13px; font-weight: 500; color: #2C2C2A; }
 .chat-status { font-size: 11px; color: #888780; }
-.badge-ai {
-  margin-left: auto;
-  font-size: 10px; background: #E1F5EE; color: #0F6E56;
-  padding: 3px 8px; border-radius: 10px; font-weight: 500;
-}
-
-.chat-messages {
-  padding: 14px; display: flex; flex-direction: column; gap: 10px;
-  background: #E8E5DC; min-height: 260px; max-height: 260px; overflow-y: auto;
-}
-
+.badge-ai { margin-left: auto; font-size: 10px; background: #E1F5EE; color: #0F6E56; padding: 3px 8px; border-radius: 10px; font-weight: 500; }
+.chat-messages { padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #E8E5DC; min-height: 260px; max-height: 260px; overflow-y: auto; }
 .msg-row { display: flex; gap: 8px; align-items: flex-end; }
 .msg-row.right { flex-direction: row-reverse; }
-.msg-avatar {
-  width: 28px; height: 28px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 10px; font-weight: 500; flex-shrink: 0;
-}
+.msg-avatar { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; flex-shrink: 0; }
 .user-av { background: #D3D1C7; color: #5F5E5A; }
 .salon-av { background: #06C755; color: white; }
 .msg-col { display: flex; flex-direction: column; gap: 2px; }
-.msg-bubble {
-  max-width: 200px; padding: 8px 12px;
-  border-radius: 16px; font-size: 13px; line-height: 1.6; color: #2C2C2A;
-}
+.msg-bubble { max-width: 200px; padding: 8px 12px; border-radius: 16px; font-size: 13px; line-height: 1.6; color: #2C2C2A; }
 .msg-row:not(.right) .msg-bubble { background: #fff; border-bottom-left-radius: 4px; }
 .msg-row.right .msg-bubble { background: #06C755; color: white; border-bottom-right-radius: 4px; }
 .msg-time { font-size: 10px; color: #888780; margin-bottom: 2px; }
 .msg-row.right .msg-time { text-align: right; }
-
-.status-bar {
-  padding: 7px 14px; font-size: 11px; color: #888780;
-  background: #F8F7F4; border-top: 0.5px solid #D3D1C7;
-}
-
-.chat-action {
-  padding: 12px 16px; border-top: 0.5px solid #D3D1C7;
-  display: flex; gap: 8px; align-items: center; background: #fff;
-}
-.gen-btn {
-  padding: 9px 20px; background: #06C755; color: white;
-  border: none; border-radius: 20px; font-size: 13px; font-family: inherit;
-  font-weight: 700; cursor: pointer; transition: opacity 0.15s;
-}
+.status-bar { padding: 7px 14px; font-size: 11px; color: #888780; background: #F8F7F4; border-top: 0.5px solid #D3D1C7; }
+.chat-action { padding: 12px 16px; border-top: 0.5px solid #D3D1C7; display: flex; gap: 8px; align-items: center; background: #fff; }
+.gen-btn { padding: 9px 20px; background: #06C755; color: white; border: none; border-radius: 20px; font-size: 13px; font-family: inherit; font-weight: 700; cursor: pointer; transition: opacity 0.15s; }
 .gen-btn:hover { opacity: 0.85; }
 .gen-btn:disabled { opacity: 0.45; cursor: default; }
-.gen-btn-sub {
-  padding: 9px 14px; background: transparent; color: #888780;
-  border: 1px solid #D3D1C7; border-radius: 20px;
-  font-size: 12px; font-family: inherit; cursor: pointer;
-}
+.gen-btn-sub { padding: 9px 14px; background: transparent; color: #888780; border: 1px solid #D3D1C7; border-radius: 20px; font-size: 12px; font-family: inherit; cursor: pointer; }
 .gen-btn-sub:disabled { opacity: 0.4; cursor: default; }
-
-@keyframes dots {
-  0%   { content: ''; }
-  33%  { content: '.'; }
-  66%  { content: '..'; }
-  100% { content: '...'; }
-}
-.dot-ani::after { content: ''; animation: dots 1.2s infinite; }
+.typing { display: flex; gap: 4px; align-items: center; padding: 6px 2px; }
+.typing span { width: 7px; height: 7px; background: rgba(255,255,255,0.8); border-radius: 50%; animation: bounce 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
 </style>
 </head>
 <body>
-
 <h1>LINE自動返信デモ — AIが即座に返信文を生成します</h1>
-
 <div class="demo-wrap">
   <div class="sidebar">
     <div class="sidebar-header">
@@ -142,29 +63,13 @@ h1 { font-size: 14px; font-weight: 500; color: #5F5E5A; margin-bottom: 14px; tex
     </div>
     <div class="scenario-label">シナリオを選んでください</div>
     <div class="scenarios">
-      <button class="scenario-btn active" onclick="selectScenario(0)" id="btn-0">
-        <span class="scenario-icon">📅</span>
-        <span class="scenario-title">予約確認</span>
-      </button>
-      <button class="scenario-btn" onclick="selectScenario(1)" id="btn-1">
-        <span class="scenario-icon">💆</span>
-        <span class="scenario-title">施術後フォロー</span>
-      </button>
-      <button class="scenario-btn" onclick="selectScenario(2)" id="btn-2">
-        <span class="scenario-icon">🔄</span>
-        <span class="scenario-title">キャンセル</span>
-      </button>
-      <button class="scenario-btn" onclick="selectScenario(3)" id="btn-3">
-        <span class="scenario-icon">✨</span>
-        <span class="scenario-title">初めての方</span>
-      </button>
-      <button class="scenario-btn" onclick="selectScenario(4)" id="btn-4">
-        <span class="scenario-icon">👶</span>
-        <span class="scenario-title">子連れ相談</span>
-      </button>
+      <button class="scenario-btn active" onclick="selectScenario(0)" id="btn-0"><span class="scenario-icon">📅</span><span class="scenario-title">予約確認</span></button>
+      <button class="scenario-btn" onclick="selectScenario(1)" id="btn-1"><span class="scenario-icon">💆</span><span class="scenario-title">施術後フォロー</span></button>
+      <button class="scenario-btn" onclick="selectScenario(2)" id="btn-2"><span class="scenario-icon">🔄</span><span class="scenario-title">キャンセル</span></button>
+      <button class="scenario-btn" onclick="selectScenario(3)" id="btn-3"><span class="scenario-icon">✨</span><span class="scenario-title">初めての方</span></button>
+      <button class="scenario-btn" onclick="selectScenario(4)" id="btn-4"><span class="scenario-icon">👶</span><span class="scenario-title">子連れ相談</span></button>
     </div>
   </div>
-
   <div class="chat-area">
     <div class="chat-header">
       <div class="chat-avatar" id="chat-av">田</div>
@@ -174,7 +79,6 @@ h1 { font-size: 14px; font-weight: 500; color: #5F5E5A; margin-bottom: 14px; tex
       </div>
       <span class="badge-ai">AI自動返信</span>
     </div>
-
     <div class="chat-messages" id="messages">
       <div class="msg-row">
         <div class="msg-avatar user-av">田</div>
@@ -184,116 +88,103 @@ h1 { font-size: 14px; font-weight: 500; color: #5F5E5A; margin-bottom: 14px; tex
         </div>
       </div>
     </div>
-
     <div class="status-bar" id="status-bar">「返信を生成」を押すとAIが返信文を自動作成します</div>
-
     <div class="chat-action">
       <button class="gen-btn" id="gen-btn" onclick="generateReply()">返信を生成</button>
-      <button class="gen-btn-sub" id="regen-btn" onclick="regenerate()" disabled>再生成</button>
+      <button class="gen-btn-sub" id="regen-btn" onclick="regenerate()" disabled>別パターン</button>
     </div>
   </div>
 </div>
-
 <script>
 const scenarios = [
   {
-    user: "田中 花子", av: "田", time: "14:22",
-    customerMsg: "明日の14時からの予約、確認したくてメッセージしました。よろしくお願いします。",
-    systemPrompt: `あなたはメナードフェイシャルサロン若泉１丁目のオーナー白石です。ホームサロンで丁寧で温かい接客を心がけています。予約確認への返信：日時確認・当日お待ちしている旨・場所案内（本庄市若泉１丁目３番３２号）を伝える。柔らかく親しみやすいです・ます調。絵文字1〜2個まで。150文字以内。返信文のみ出力。`
+    user:"田中 花子",av:"田",time:"14:22",
+    customerMsg:"明日の14時からの予約、確認したくてメッセージしました。よろしくお願いします。",
+    replies:[
+      "田中様、ご連絡ありがとうございます♪\n明日14時のご予約、しっかり承っております😊\n若泉１丁目３番３２号にてお待ちしております。お気をつけてお越しくださいね！",
+      "田中様、メッセージありがとうございます！\n明日14時のご予約、確かに確認いたしました✨\nご来店をお待ちしております。何かご不明な点はお気軽にどうぞ。"
+    ]
   },
   {
-    user: "鈴木 美咲", av: "鈴", time: "自動",
-    customerMsg: "【2週間後の自動フォロー】鈴木様、先日のご来店から2週間が経ちました。",
-    isAuto: true,
-    systemPrompt: `あなたはメナードフェイシャルサロン若泉１丁目のオーナー白石です。施術から2週間後のフォローメッセージ。お肌の調子を気にかけ、次回予約を自然に促す。メナードは月2回推奨。押しつけがましくならないよう注意。160文字以内。絵文字1〜2個。返信文のみ出力。`
+    user:"鈴木 美咲",av:"鈴",time:"自動",isAuto:true,
+    customerMsg:"【2週間後の自動フォロー】鈴木様、先日のご来店から2週間が経ちました。",
+    replies:[
+      "鈴木様、先日はご来店ありがとうございました💆\nその後、お肌の調子はいかがですか？\nメナードでは月2回のケアがおすすめです。次回もお気軽にご予約くださいね😊",
+      "鈴木様、ご来店から2週間が経ちましたね✨\nお肌のうるおいは続いていますか？\nまたいつでもご予約お待ちしております♪"
+    ]
   },
   {
-    user: "山田 さくら", av: "山", time: "10:35",
-    customerMsg: "急用が入ってしまって、明後日の予約をキャンセルしたいのですが…申し訳ありません。",
-    systemPrompt: `あなたはメナードフェイシャルサロン若泉１丁目のオーナー白石です。キャンセルへの返信：責めずに快く受け入れ、次回予約を優しく促す。再来店しやすい温かい雰囲気。140文字以内。返信文のみ出力。`
+    user:"山田 さくら",av:"山",time:"10:35",
+    customerMsg:"急用が入ってしまって、明後日の予約をキャンセルしたいのですが…申し訳ありません。",
+    replies:[
+      "山田様、ご連絡いただきありがとうございます。急なご事情、大丈夫ですよ😊\nまたご都合の良い日にぜひいらしてください。お待ちしております♪",
+      "山田様、わざわざご連絡くださりありがとうございます。キャンセルの件、承りました。\nまた落ち着かれましたら、いつでもご予約くださいね✨"
+    ]
   },
   {
-    user: "佐藤 朋子", av: "佐", time: "11:08",
-    customerMsg: "初めてなんですが、エステって難しくないですか？肌が弱くて心配で…",
-    systemPrompt: `あなたはメナードフェイシャルサロン若泉１丁目のオーナー白石です。初めてのお客様の不安を和らげる返信。敏感肌でも安心・カウンセリングあり・初回トライアル案内（通常6600円→2200円）。170文字以内。返信文のみ出力。`
+    user:"佐藤 朋子",av:"佐",time:"11:08",
+    customerMsg:"初めてなんですが、エステって難しくないですか？肌が弱くて心配で…",
+    replies:[
+      "佐藤様、ご連絡ありがとうございます😊\n敏感肌の方でも安心してお受けいただけますよ！来店前に丁寧なカウンセリングをしますので、お肌の状態に合わせてご提案します。\n初回は通常6,600円→2,200円のトライアルがございます✨お気軽にどうぞ！",
+      "佐藤様、はじめまして！\n肌が弱い方にも多くご来店いただいています。まずカウンセリングでしっかりお肌を確認しますので、どうぞご安心ください😊\nお試しコースもございますので、まずは気軽に体験してみてくださいね♪"
+    ]
   },
   {
-    user: "高橋 理恵", av: "高", time: "13:45",
-    customerMsg: "小さい子どもがいるんですが、一緒に連れて行っても大丈夫ですか？",
-    systemPrompt: `あなたはメナードフェイシャルサロン若泉１丁目のオーナー白石です。子連れ来店OK（実際にOK）。ホームサロンのアットホームな雰囲気を活かす。ママ目線で温かく安心感のある返信。150文字以内。絵文字1〜2個。返信文のみ出力。`
+    user:"高橋 理恵",av:"高",time:"13:45",
+    customerMsg:"小さい子どもがいるんですが、一緒に連れて行っても大丈夫ですか？",
+    replies:[
+      "高橋様、もちろんお子様連れでも大丈夫です😊\n自宅サロンなのでアットホームな雰囲気でゆっくりおくつろぎいただけますよ♪\nお気軽にご予約くださいね！",
+      "高橋様、お子様連れのお客様もよくいらっしゃいます✨\nご一緒にどうぞ！のんびりした雰囲気のホームサロンですので、安心してご来店ください😊"
+    ]
   }
 ];
-
-let current = 0;
-
-function selectScenario(idx) {
-  current = idx;
-  document.querySelectorAll('.scenario-btn').forEach((b,i) => b.classList.toggle('active', i === idx));
-  const s = scenarios[idx];
-  document.getElementById('chat-uname').textContent = s.user + 'さん';
-  document.getElementById('chat-av').textContent = s.av;
-  const msgs = document.getElementById('messages');
-  msgs.innerHTML = '';
-  if (s.isAuto) {
-    const row = document.createElement('div');
-    row.style.cssText = 'text-align:center;font-size:11px;color:#888780;padding:4px 0;';
-    row.textContent = '自動フォローメッセージ（施術から14日後）';
-    msgs.appendChild(row);
-  }
-  const msgRow = document.createElement('div');
-  msgRow.className = 'msg-row';
-  msgRow.innerHTML = `<div class="msg-avatar user-av">${s.av}</div><div class="msg-col"><div class="msg-time">${s.time}</div><div class="msg-bubble">${s.customerMsg}</div></div>`;
+let current=0,replyIndex=0;
+function selectScenario(idx){
+  current=idx;replyIndex=0;
+  document.querySelectorAll('.scenario-btn').forEach((b,i)=>b.classList.toggle('active',i===idx));
+  const s=scenarios[idx];
+  document.getElementById('chat-uname').textContent=s.user+'さん';
+  document.getElementById('chat-av').textContent=s.av;
+  const msgs=document.getElementById('messages');
+  msgs.innerHTML='';
+  if(s.isAuto){const row=document.createElement('div');row.style.cssText='text-align:center;font-size:11px;color:#888780;padding:4px 0;';row.textContent='自動フォローメッセージ（施術から14日後）';msgs.appendChild(row);}
+  const msgRow=document.createElement('div');msgRow.className='msg-row';
+  msgRow.innerHTML=`<div class="msg-avatar user-av">${s.av}</div><div class="msg-col"><div class="msg-time">${s.time}</div><div class="msg-bubble">${s.customerMsg}</div></div>`;
   msgs.appendChild(msgRow);
-  document.getElementById('status-bar').textContent = '「返信を生成」を押すとAIが返信文を自動作成します';
-  document.getElementById('gen-btn').disabled = false;
-  document.getElementById('regen-btn').disabled = true;
+  document.getElementById('status-bar').textContent='「返信を生成」を押すとAIが返信文を自動作成します';
+  document.getElementById('gen-btn').disabled=false;
+  document.getElementById('regen-btn').disabled=true;
 }
-
-async function generateReply() {
-  const s = scenarios[current];
-  const genBtn = document.getElementById('gen-btn');
-  const regenBtn = document.getElementById('regen-btn');
-  const statusBar = document.getElementById('status-bar');
-  const msgs = document.getElementById('messages');
-  genBtn.disabled = true; regenBtn.disabled = true;
-  const loadingRow = document.createElement('div');
-  loadingRow.className = 'msg-row right'; loadingRow.id = 'loading-row';
-  loadingRow.innerHTML = `<div class="msg-col" style="align-items:flex-end;"><div class="msg-time" style="text-align:right;">今</div><div class="msg-bubble" style="background:#06C755;color:white;opacity:0.6;"><span class="dot-ani">生成中</span></div></div><div class="msg-avatar salon-av">白</div>`;
+function generateReply(){
+  const s=scenarios[current];
+  const genBtn=document.getElementById('gen-btn');
+  const regenBtn=document.getElementById('regen-btn');
+  const statusBar=document.getElementById('status-bar');
+  const msgs=document.getElementById('messages');
+  genBtn.disabled=true;regenBtn.disabled=true;
+  const loadingRow=document.createElement('div');
+  loadingRow.className='msg-row right';loadingRow.id='loading-row';
+  loadingRow.innerHTML=`<div class="msg-col" style="align-items:flex-end;"><div class="msg-bubble" style="background:#06C755;"><div class="typing"><span></span><span></span><span></span></div></div></div><div class="msg-avatar salon-av">白</div>`;
   msgs.appendChild(loadingRow);
-  msgs.scrollTop = msgs.scrollHeight;
-  statusBar.innerHTML = '<span class="dot-ani">Claude AIが返信文を考えています</span>';
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        system: s.systemPrompt,
-        messages: [{ role: 'user', content: `お客様からのLINEメッセージ：「${s.customerMsg}」\n返信文のみ出力してください。` }]
-      })
-    });
-    const data = await res.json();
-    const reply = data.content?.[0]?.text || 'エラーが発生しました。';
+  msgs.scrollTop=msgs.scrollHeight;
+  statusBar.textContent='AIが返信文を考えています…';
+  setTimeout(()=>{
     document.getElementById('loading-row')?.remove();
-    const now = new Date();
-    const t = now.getHours() + ':' + String(now.getMinutes()).padStart(2,'0');
-    const replyRow = document.createElement('div');
-    replyRow.className = 'msg-row right';
-    replyRow.innerHTML = `<div class="msg-col" style="align-items:flex-end;"><div class="msg-time" style="text-align:right;">${t}</div><div class="msg-bubble">${reply.replace(/\n/g,'<br>')}</div></div><div class="msg-avatar salon-av">白</div>`;
+    const reply=s.replies[replyIndex%s.replies.length];
+    const now=new Date();
+    const t=now.getHours()+':'+String(now.getMinutes()).padStart(2,'0');
+    const replyRow=document.createElement('div');
+    replyRow.className='msg-row right';
+    replyRow.innerHTML=`<div class="msg-col" style="align-items:flex-end;"><div class="msg-time" style="text-align:right;">${t}</div><div class="msg-bubble">${reply.replace(/\n/g,'<br>')}</div></div><div class="msg-avatar salon-av">白</div>`;
     msgs.appendChild(replyRow);
-    msgs.scrollTop = msgs.scrollHeight;
-    statusBar.textContent = '✓ 生成完了。確認してLINEで送信してください。';
-    genBtn.disabled = false; regenBtn.disabled = false;
-  } catch(e) {
-    document.getElementById('loading-row')?.remove();
-    statusBar.textContent = 'エラーが発生しました。もう一度お試しください。';
-    genBtn.disabled = false;
-  }
+    msgs.scrollTop=msgs.scrollHeight;
+    statusBar.textContent='✓ 返信文を生成しました。確認してLINEで送信してください。';
+    genBtn.disabled=false;regenBtn.disabled=false;
+  },1800);
 }
-
-function regenerate() {
-  document.querySelectorAll('.msg-row.right').forEach(r => r.remove());
+function regenerate(){
+  replyIndex++;
+  document.querySelectorAll('.msg-row.right').forEach(r=>r.remove());
   generateReply();
 }
 </script>
